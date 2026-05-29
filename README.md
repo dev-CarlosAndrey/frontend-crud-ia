@@ -1,73 +1,31 @@
-# React + TypeScript + Vite
+# 🥗 Cardápio Web - Frontend Mobile/Desktop
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface client-side moderna e responsiva para visualização e gerenciamento em tempo real do cardápio de um restaurante. O projeto foi construído focando em uma experiência fluida para o usuário (UX) e forte consistência de dados.
 
-Currently, two official plugins are available:
+### 🔗 Links Importantes
+* **Repositório do Backend (API):** https://github.com/dev-CarlosAndrey/backend-crud-ia
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+### 🛠️ Tecnologias e Bibliotecas Utilizadas
+* **React 18** (Componentização funcional e Hooks)
+* **TypeScript** (Tipagem estática e segurança em tempo de compilação)
+* **Tailwind CSS & Camada Backdrop-blur** (Estilização utilitária e efeitos visuais modernos)
+* **Axios** (Cliente HTTP para consumo da API)
+* **Lucide React / Ícones** (Feedback visual)
 
-## React Compiler
+### 🚀 Funcionalidades Implementadas e Evolução
+* **Grid Dinâmica e Responsiva:** Exibição dos pratos do cardápio adaptável para dispositivos móveis e desktops.
+* **Modal Avançado de Cadastro/Edição (`FoodModal`):** Formulário híbrido reaproveitado tanto para a criação de novos itens quanto para a edição de itens existentes (`editingFood`), otimizando o ciclo de vida do componente.
+* **Validação de Formulário Local:** Sistema de captura de erros com estados dedicados que impede o envio de dados inválidos à API, limpando as mensagens de erro assim que o usuário corrige o input.
+* **Refatoração para Imagens Opcionais (Evolução Técnica):** Inicialmente, o sistema exigia obrigatoriamente a URL da imagem. Após testes de usabilidade, a regra de negócio foi alterada: o campo tornou-se opcional. Tratamos o cenário no TypeScript usando *Optional Chaining* (`formData.imageUrl?.trim() || ''`) para evitar exceções de propriedades indefinidas (`ts(18048)`), garantindo o envio de uma string limpa ou vazia para o servidor.
+* **Suporte a Dark Mode:** Classes utilitárias estruturadas para transição nativa entre temas claro e escuro.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### 📂 Estrutura de Pastas do Projeto
+```text
+src/
+├── assets/          # Imagens e placeholders estáticos
+├── components/      # Componentes reutilizáveis (FoodModal, Card, etc.)
+├── services/        # Configuração do Axios e chamadas de API
+├── hooks/           # Hooks desenvolvidos para melhorar e facilitar
+├── types/           # Interfaces TypeScript (Definição do contrato FoodData)
+├── App.tsx          # Componente principal e controle de estados centrais
+└── main.tsx         # Ponto de entrada da aplicação
